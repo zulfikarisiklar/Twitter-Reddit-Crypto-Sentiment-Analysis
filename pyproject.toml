@@ -1,0 +1,93 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crypto-sentiment-analyzer"
+version = "1.0.0"
+description = "A comprehensive cryptocurrency sentiment analysis tool for Twitter and Reddit"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Crypto Sentiment Team"}
+]
+keywords = ["cryptocurrency", "sentiment-analysis", "twitter", "reddit", "nlp", "bitcoin", "ethereum"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Office/Business :: Financial",
+]
+
+dependencies = [
+    "python-dotenv>=1.0.0",
+    "requests>=2.31.0",
+    "tweepy>=4.14.0",
+    "praw>=7.7.1",
+    "textblob>=0.17.1",
+    "vaderSentiment>=3.3.2",
+    "pandas>=2.1.0",
+    "numpy>=1.26.0",
+    "sqlalchemy>=2.0.0",
+    "matplotlib>=3.8.0",
+    "seaborn>=0.13.0",
+    "plotly>=5.18.0",
+    "wordcloud>=1.9.0",
+    "rich>=13.6.0",
+    "click>=8.1.0",
+    "schedule>=1.2.0",
+]
+
+[project.optional-dependencies]
+transformers = [
+    "transformers>=4.35.0",
+    "torch>=2.1.0",
+]
+dashboard = [
+    "streamlit>=1.28.0",
+]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.10.0",
+    "flake8>=6.1.0",
+    "mypy>=1.6.0",
+]
+all = [
+    "crypto-sentiment-analyzer[transformers,dashboard,dev]",
+]
+
+[project.scripts]
+crypto-sentiment = "crypto_sentiment.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/crypto-sentiment-analyzer"
+Documentation = "https://github.com/yourusername/crypto-sentiment-analyzer#readme"
+Repository = "https://github.com/yourusername/crypto-sentiment-analyzer"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ['py39', 'py310', 'py311']
+include = '\.pyi?$'
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --cov=src/crypto_sentiment --cov-report=term-missing"
